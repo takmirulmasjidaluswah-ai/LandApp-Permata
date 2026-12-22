@@ -1,0 +1,12 @@
+Halo Claude. Saya melanjutkan proyek "SID Permata" (Sistem Informasi Desa: Google Apps Script + Spreadsheet, tampilan Index.html, dan APK Android WebView yang dibuild lewat GitHub Actions).
+
+Saya melampirkan zip SID-Permata-LENGKAP.zip. Mohon BACA DULU file HANDOFF.md di dalamnya (ringkasan, identitas proyek, struktur berkas, yang sudah dikerjakan, batasan, dan cara memasang), lalu balas singkat bahwa Anda sudah memahami.
+
+Aturan kerja:
+- Balas dalam bahasa Indonesia, sertakan langkah pasang yang jelas karena saya non-teknis.
+- apps-script/Index.html adalah hasil build; ubah dev/Index.src.html lalu build ulang (node build.js di folder dev), dan kirim Index.html hasilnya.
+- Setiap perubahan, kirim ulang file yang berubah dan SID-Permata-LENGKAP.zip yang sudah diperbarui.
+- ID aplikasi tetap id.permata.sid; jangan hapus keystore/sid.jks.
+- Jujur soal apa yang belum teruji di HP (Android tidak bisa dikompilasi di lingkungan Anda).
+
+Permintaan saya berikutnya: 

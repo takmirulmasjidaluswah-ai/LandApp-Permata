@@ -1,0 +1,12 @@
+{
+  "name": "sid-index-build",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "build": "node build.js" },
+  "dependencies": {
+    "@babel/core": "^7.24.0",
+    "@babel/plugin-transform-template-literals": "^7.24.0",
+    "csso": "^5.0.5",
+    "terser": "^5.31.0"
+  }
+}
