@@ -16,8 +16,8 @@ Aplikasi **Sistem Informasi Desa (SID) Desa Mustika** (Paguyaman, Boalemo):
 | Nama aplikasi | SID Permata |
 | ID aplikasi (package) | `id.permata.sid` (JANGAN diubah lagi: ID lama `id.desa.sid` bentrok dengan aplikasi desa lain di HP) |
 | Nama file APK | `SID-Permata.apk` |
-| Repo GitHub (Public) | `takmirulmasjidaluswah-ai/LandApp-Mustika` |
-| Link /exec | `https://script.google.com/macros/s/AKfycbxC9L8zaZKB-gU4nh_nKmUGCsIN7RoldIpjPyJ7yJ-voAZEvirHEhaRb-wu4IcIQox8/exec` |
+| Repo GitHub (Public) | `takmirulmasjidaluswah-ai/LandApp-Permata` |
+| Link /exec | `https://script.google.com/macros/s/AKfycbx52RFSOW_PH6yYo_uIF_Rmw2tBrFXWAdtIMPu_uboRevsCp5jJl3xJoVBNDJEggg6d/exec` |
 | Versi Code.gs | `APP_VERSION 1.12.0`, `APP_BUILD 20261213.2` (harus sama dengan tulisan versi di Index.html bila diubah) |
 | Versi APK | `1.0.<nomor run GitHub>`, tag rilis `v<versi>` |
 | Logo ikon | lambang Kabupaten Boalemo (`app-config/logo.png`), latar ikon putih |
@@ -87,7 +87,9 @@ web/index.html                  halaman GitHub Pages (dibuat otomatis oleh prepa
 3. Untuk mengubah tampilan, minta pengubahan pada `dev/Index.src.html` dan build ulang; untuk mengubah Android, ubah file di `android/...`.
 
 ## 10. Perubahan 23 Des 2026
+- Build 20261223.1: tombol unduh APK di web langsung tampil bila `github_repo` terisi; baris "sumber" dihapus; bawaan repo Mustika dihapus dari Code.gs.
+- Desa Permata: /exec dan repo `takmirulmasjidaluswah-ai/LandApp-Permata` sudah diisi. Repo Mustika terpisah, jangan dipakai untuk Permata.
 - Nama aplikasi SID Permata, ID `id.permata.sid` (sebelumnya SID Mustika / `id.mustika.sid`), file `SID-Permata.apk`. Di HP menjadi aplikasi baru; yang lama harus dihapus manual.
 - Build otomatis setiap push ke main/master, termasuk `apps-script/**` (hanya `*.md` diabaikan).
 - Sheet Config lama: ganti `apk_nama` (jalankan `tambahKonfigurasi()`).
-- Nama repo GitHub tetap `LandApp-Mustika`; data desa di sheet Config tidak diubah.
+- Nama repo GitHub tetap `LandApp-Permata`; data desa di sheet Config tidak diubah.

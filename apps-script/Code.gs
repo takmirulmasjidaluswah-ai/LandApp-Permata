@@ -4,7 +4,7 @@
  */
 // ===== VERSI (harus sama dengan di Index.html; naik setiap build) =====
 const APP_VERSION = '1.12.0';
-const APP_BUILD = '20261213.2';
+const APP_BUILD = '20261223.1';
 const SS = () => SpreadsheetApp.getActiveSpreadsheet();
 // Link khusus: #beranda, #tema, #admin. Selain itu = URL biasa.
 const NAV_DEF = [['Beranda', 'home', '#beranda'], ['Tema', 'palette', '#tema'], ['Admin', 'settings', '#admin']];
@@ -26,10 +26,10 @@ function doGet(e) {
 function tambahKonfigurasi() {
   const sh = SS().getSheetByName('Config');
   const v = sh.getDataRange().getValues();
-  [['github_repo', 'takmirulmasjidaluswah-ai/LandApp-Mustika'], ['apk_nama', 'SID-Permata.apk']].forEach(d => {
+  [['github_repo', 'takmirulmasjidaluswah-ai/LandApp-Permata'], ['apk_nama', 'SID-Permata.apk']].forEach(d => {
     const i = v.findIndex(r => String(r[0]) === d[0]);
     if (i < 0) sh.appendRow(d);
-    else if (['', 'SID-Mustika.apk'].includes(String(v[i][1] || '').trim())) sh.getRange(i + 1, 2).setValue(d[1]);
+    else if (['', 'SID-Mustika.apk', 'takmirulmasjidaluswah-ai/LandApp-Mustika'].includes(String(v[i][1] || '').trim())) sh.getRange(i + 1, 2).setValue(d[1]);
   });
 }
 
@@ -47,12 +47,12 @@ function setup() {
   };
   mk('Config', ['Kunci', 'Nilai'], [
     ['nama_app', 'SISTEM INFORMASI DESA'],
-    ['subtitle', 'Desa Mutiara, Paguyaman, Boalemo, Gorontalo'],
+    ['subtitle', 'Desa Permata, Paguyaman, Boalemo, Gorontalo'],
     ['logo', ''],
     ['info', 'SELAMAT DATANG DI SISTEM INFORMASI DESA   •   JAUHI NARKOBA!'],
     ['tema', 'hijau'],
     ['password', 'admin123'],
-    ['notif_aktif', 'true'], ['notif_melayang', 'true'], ['notif_pengumuman', 'true'], ['notif_info', 'true'], ['notif_banner', 'false'], ['github_repo', 'takmirulmasjidaluswah-ai/LandApp-Mustika'], ['apk_nama', 'SID-Permata.apk'],
+    ['notif_aktif', 'true'], ['notif_melayang', 'true'], ['notif_pengumuman', 'true'], ['notif_info', 'true'], ['notif_banner', 'false'], ['github_repo', 'takmirulmasjidaluswah-ai/LandApp-Permata'], ['apk_nama', 'SID-Permata.apk'],
     ['peta', JSON.stringify({ type: 'map', markers: [{ title: 'Molombulahe, Paguyaman, Boalemo, Gorontalo', address: 'Kec. Paguyaman, Kabupaten Boalemo, Gorontalo', lat: 0.640989, lng: 122.650893, is_center: true }], zoom: 13 })]
   ]);
   const m = [

@@ -273,7 +273,7 @@ html:not(.mob):not(.apk) body{padding-bottom:28px}
   try{var ua=navigator.userAgent||'',ud=navigator.userAgentData;
     if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone|IEMobile|webOS|BlackBerry/i.test(ua)||(ud&&ud.mobile===true)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))document.documentElement.className+=' mob'}catch(e){}
   window.appReady=function(){try{if(window.AndroidApp&&window.AndroidApp.ready)window.AndroidApp.ready()}catch(e){}var x=document.getElementById('spl');if(x&&!x.__h){x.__h=1;x.className+=' done';setTimeout(function(){x.className+=' out';setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},700)},380)}};
-  var B='1.12.0 · 20261213.2',errs=[];window.__errs=errs;
+  var B='1.12.0 · 20261223.1',errs=[];window.__errs=errs;
   window.addEventListener('error',function(e){errs.push((e.message||'error')+(e.lineno?' (baris '+e.lineno+':'+e.colno+')':''))});
   window.addEventListener('unhandledrejection',function(e){errs.push('Promise: '+((e.reason&&e.reason.message)||e.reason))});
   function box(title,body){
@@ -388,7 +388,7 @@ html:not(.mob):not(.apk) body{padding-bottom:28px}
     <label class="chk"><input type="checkbox" id="cNi"> Teks Info berjalan saat berubah</label>
     <label class="chk"><input type="checkbox" id="cNv"> Versi aplikasi terbaru (server &amp; APK)</label>
     <label class="chk"><input type="checkbox" id="cNb"> Banner baru atau berubah</label>
-    <label>Repo GitHub APK (pemilik/nama-repo atau link repo)</label><input id="cG" placeholder="mis. takmirulmasjidaluswah-ai/LandApp-Mustika" autocapitalize="none">
+    <label>Repo GitHub APK (pemilik/nama-repo atau link repo)</label><input id="cG" placeholder="mis. nama-akun/nama-repo" autocapitalize="none">
     <label>Nama file APK di Releases</label><input id="cGa" placeholder="mis. SID-Permata.apk" autocapitalize="none">
     <p class="hint">Pengecekan versi &amp; tombol unduh mengikuti dua isian ini (mengalahkan bawaan aplikasi). Kosongkan nama file = pakai file .apk pertama.</p>
     <label>Alamat halaman tanpa spanduk (GitHub Pages)</label><input id="cW" placeholder="mis. https://desamutiara.github.io/sid-apk/" autocapitalize="none">
@@ -505,7 +505,7 @@ function ico(v){const k=String(v==null?'':v).replace(/\uFE0F/g,'').trim(),n=ICON
 function buildPick(){['pk1:mIk','pk2:nIk'].forEach(s=>{const[p,i]=s.split(':');$(p).innerHTML=Object.keys(ICONS).map(k=>`<button type="button" title="${k}" data-k="${k}" data-t="${i}">${ico(k)}</button>`).join('');
   $(p).onclick=e=>{const b=e.target.closest('button');if(b)$(b.dataset.t).value=b.dataset.k}})}
 window.__main=1;
-const APP_VERSION='1.12.0',APP_BUILD='20261213.2';
+const APP_VERSION='1.12.0',APP_BUILD='20261223.1';
 const CHANGES=[['1.12.0','Halaman GitHub Pages tanpa spanduk: tautan /exec dibuka lewat pembungkus'],['1.11.0','Aplikasi Android (APK) via GitHub, notifikasi melayang, info update APK'],['1.10.2','Mode pratinjau: file bisa dibuka di luar Apps Script dengan data contoh'],['1.10.1','Pemantau kegagalan: pesan penyebab tampil di layar'],['1.10.0','Penanda versi, pesan diagnosa database, peta tahan format JSON'],['1.9.0','MOU admin pratinjau, Peta Desa'],['1.8.0','Peran Admin & Superadmin'],['1.7.0','Transisi banner + mode acak'],['1.6.0','MOU kerjasama'],['1.5.0','Banner dari Google Drive'],['1.4.0','Ikon garis SVG'],['1.3.0','Tampilan responsif'],['1.2.0','Tombol pintasan'],['1.1.0','Pilihan tema'],['1.0.0','Versi awal']];
 
 /* ===== Mode pratinjau: dibuka di luar Apps Script (mis. pratinjau file) -> data contoh ===== */
@@ -795,15 +795,17 @@ function repoNorm(s){s=String(s||'').trim().replace(/^(https?:\/\/)?(www\.)?gith
 function checkUpdate(){
   const ai=appInfo(),cf=(D&&D.config)||{},repo=repoNorm(cf.github_repo)||repoNorm(ai&&ai.repo),want=String(cf.apk_nama||'').trim().toLowerCase();
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return;
+  if(!ai){ /* web: tombol unduh langsung tampil, tanpa menunggu GitHub */
+    UPD={url:'https://github.com/'+repo+'/releases/latest/download/'+encodeURIComponent(String(cf.apk_nama||'').trim()||'SID-Permata.apk'),newer:true};
+    const w=$('upd');w.style.display='block';w.className='upd';w.innerHTML='📱 <u>Unduh aplikasi Android</u>';w.onclick=openApk}
   fetch('https://api.github.com/repos/'+repo+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
     .then(r=>r.ok?r.json():Promise.reject()).then(j=>{
       const as=(j.assets||[]).filter(x=>/\.apk$/i.test(x.name)),a=want?as.find(x=>x.name.toLowerCase()===want):as[0];
-      if(!a){const w=$('upd');w.style.display='block';w.className='upd';w.onclick=null;w.innerHTML='⚠ File APK '+(want?'“'+esc(want)+'” ':'')+'tidak ada di rilis terbaru <b>'+esc(repo)+'</b>. Periksa pengaturan Repo/Nama file APK.';return}
+      if(!a){const w=$('upd');w.style.display='block';w.className='upd';w.onclick=null;w.innerHTML='⚠ File APK belum tersedia. Hubungi admin desa.';return}
       UPD={tag:j.tag_name,url:a.browser_download_url,newer:ai?vcmp(j.tag_name,ai.versionName)>0:true};
       $('inf').textContent=infText();
       const u=$('upd');u.style.display='block';u.className='upd'+(ai&&UPD.newer?' new':'');
       u.innerHTML=ai?(UPD.newer?'⬆ Tersedia versi baru <b>'+esc(j.tag_name)+'</b> (terpasang v'+esc(ai.versionName)+'). <u>Ketuk untuk memperbarui</u>':'✓ Aplikasi sudah versi terbaru (v'+esc(ai.versionName)+')'):'📱 <u>Unduh aplikasi Android ('+esc(j.tag_name)+')</u>';
-      u.innerHTML+='<br><small style="opacity:.75">sumber: '+esc(repo)+' · '+esc(a.name)+'</small>';
       u.onclick=()=>{if(!ai||UPD.newer)openApk()};
       $('ver').classList.toggle('upg',!!(ai&&UPD.newer));
     }).catch(()=>{});
