@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{APP_NAME}}</title>
+<meta name="theme-color" content="{{THEME}}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+html,body{margin:0;height:100%;background:#f4f6f4}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#ld{position:fixed;inset:0;display:grid;place-items:center;font:16px system-ui,sans-serif;color:#667}
+</style>
+</head>
+<body>
+<div id="ld">Memuat…</div>
+<iframe id="f" title="{{APP_NAME}}" allow="geolocation *; camera *; clipboard-write *; fullscreen *" allowfullscreen></iframe>
+<noscript><p style="position:fixed;inset:0;background:#fff;margin:0;padding:24px;font:16px system-ui">Aktifkan JavaScript untuk membuka aplikasi.</p></noscript>
+<script>
+(function () {
+  // Halaman ini hanya membungkus Web App Apps Script dalam bingkai, sehingga spanduk Google tidak tampil.
+  var DEFAULT_URL = "{{EXEC_URL}}", url = DEFAULT_URL;
+  try {
+    var q = new URLSearchParams(location.search).get('u');
+    // hanya tautan Web App Apps Script yang boleh dibungkus
+    if (q && /^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+\/)?macros\/s\/[\w-]+\/exec(\?.*)?$/.test(q)) url = q;
+  } catch (e) {}
+  var f = document.getElementById('f');
+  f.onload = function () { document.getElementById('ld').style.display = 'none'; };
+  f.src = url;
+})();
+</script>
+</body>
+</html>

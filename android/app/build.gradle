@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Nilai-nilai ini ditulis otomatis oleh tools/prepare.py dari app-config/config.json
+def props = new Properties()
+def pf = rootProject.file('generated.properties')
+if (pf.exists()) {
+    pf.withInputStream { props.load(it) }
+}
+def p = { String k, String d -> props.getProperty(k, d) }
+
+android {
+    namespace 'app.sid.desa'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId p('package_id', 'app.sid.desa')
+        minSdk 24
+        targetSdk 34
+        versionCode p('version_code', '1').toInteger()
+        versionName p('version_name', '1.0.0')
+
+        buildConfigField 'String', 'EXEC_URL', "\"${p('exec_url', '')}\""
+        buildConfigField 'String', 'GITHUB_REPO', "\"${p('github_repo', '')}\""
+        buildConfigField 'String', 'THEME_COLOR', "\"${p('theme_color', '#3F8F12')}\""
+        buildConfigField 'int', 'NOTIF_INTERVAL', p('notif_interval', '15')
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            storeFile rootProject.file('../keystore/sid.jks')
+            storePassword p('keystore_password', 'sidkeystore')
+            keyAlias 'sid'
+            keyPassword p('keystore_password', 'sidkeystore')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "app_name": "SID Mustika",
+  "package_id": "id.mustika.sid",
+  "exec_url": "https://script.google.com/macros/s/AKfycbxC9L8zaZKB-gU4nh_nKmUGCsIN7RoldIpjPyJ7yJ-voAZEvirHEhaRb-wu4IcIQox8/exec",
+  "theme_color": "#3F8F12",
+  "icon_background": "#FFFFFF",
+  "version_prefix": "1.0",
+  "notif_interval_minutes": 15
+}
