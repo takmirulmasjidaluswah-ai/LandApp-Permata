@@ -89,7 +89,7 @@ jobs:
           exit 1
 
       - name: Beri nama APK
-        run: cp android/app/build/outputs/apk/release/app-release.apk "SID-Permata.apk"
+        run: cp android/app/build/outputs/apk/release/app-release.apk "SID-Mustika.apk"
 
       - name: Simpan APK sebagai artefak
         uses: actions/upload-artifact@v4
