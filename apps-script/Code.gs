@@ -52,7 +52,7 @@ function setup() {
     ['info', 'SELAMAT DATANG DI SISTEM INFORMASI DESA   •   JAUHI NARKOBA!'],
     ['tema', 'hijau'],
     ['password', 'admin123'],
-    ['notif_aktif', 'true'], ['notif_melayang', 'true'], ['notif_pengumuman', 'true'], ['notif_info', 'true'], ['notif_banner', 'false'], ['github_repo', 'takmirulmasjidaluswah-ai/LandApp-Mustika'], ['apk_nama', 'SID-Mustika.apk'],
+    ['notif_aktif', 'true'], ['notif_melayang', 'true'], ['notif_pengumuman', 'true'], ['notif_info', 'true'], ['notif_banner', 'false'], ['github_repo', 'takmirulmasjidaluswah-ai/LandApp-Permata'], ['apk_nama', 'SID-Permata.apk'],
     ['peta', JSON.stringify({ type: 'map', markers: [{ title: 'Molombulahe, Paguyaman, Boalemo, Gorontalo', address: 'Kec. Paguyaman, Kabupaten Boalemo, Gorontalo', lat: 0.640989, lng: 122.650893, is_center: true }], zoom: 13 })]
   ]);
   const m = [
