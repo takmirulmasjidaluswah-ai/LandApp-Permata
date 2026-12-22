@@ -26,7 +26,7 @@ function doGet(e) {
 function tambahKonfigurasi() {
   const sh = SS().getSheetByName('Config');
   const v = sh.getDataRange().getValues();
-  [['github_repo', 'takmirulmasjidaluswah-ai/LandApp-Mustika'], ['apk_nama', 'SID-Mustika.apk']].forEach(d => {
+  [['github_repo', 'takmirulmasjidaluswah-ai/LandApp-Permata'], ['apk_nama', 'SID-Permata.apk']].forEach(d => {
     const i = v.findIndex(r => String(r[0]) === d[0]);
     if (i < 0) sh.appendRow(d);
     else if (!String(v[i][1] || '').trim()) sh.getRange(i + 1, 2).setValue(d[1]);
