@@ -5,7 +5,6 @@ on:
     branches: [ main, master ]
     paths-ignore:
       - '**.md'
-      - 'apps-script/**'
   workflow_dispatch:
     inputs:
       exec_url:
@@ -46,7 +45,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Siapkan konfigurasi, ikon (logo 60%), dan versi
+      - name: Siapkan konfigurasi, ikon (ukuran logo otomatis), dan versi
         env:
           EXEC_URL_INPUT: ${{ github.event.inputs.exec_url }}
         run: |
@@ -94,8 +93,8 @@ jobs:
       - name: Simpan APK sebagai artefak
         uses: actions/upload-artifact@v4
         with:
-          name: SID-Mustika
-          path: SID-Mustika.apk
+          name: SID-Permata
+          path: SID-Permata.apk
 
       - name: Terbitkan rilis (tautan unduh APK terbaru)
         uses: softprops/action-gh-release@v2
@@ -103,7 +102,7 @@ jobs:
           tag_name: v${{ env.VERSION_NAME }}
           name: ${{ env.APP_LABEL }} v${{ env.VERSION_NAME }}
           body: "APK ${{ env.APP_LABEL }} versi ${{ env.VERSION_NAME }}. Unduh file .apk di bawah ini lalu pasang di HP."
-          files: SID-Mustika.apk
+          files: SID-Permata.apk
           make_latest: true
 
       - name: Ringkasan
