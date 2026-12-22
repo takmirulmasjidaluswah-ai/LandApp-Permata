@@ -1,7 +1,7 @@
 {
-  "app_name": "SID Mustika",
-  "package_id": "id.mustika.sid",
-  "exec_url": "https://script.google.com/macros/s/AKfycbxC9L8zaZKB-gU4nh_nKmUGCsIN7RoldIpjPyJ7yJ-voAZEvirHEhaRb-wu4IcIQox8/exec",
+  "app_name": "SID Permata",
+  "package_id": "id.permata.sid",
+  "exec_url": "https://script.google.com/macros/s/AKfycbx52RFSOW_PH6yYo_uIF_Rmw2tBrFXWAdtIMPu_uboRevsCp5jJl3xJoVBNDJEggg6d/exec",
   "theme_color": "#3F8F12",
   "icon_background": "#FFFFFF",
   "version_prefix": "1.0",
