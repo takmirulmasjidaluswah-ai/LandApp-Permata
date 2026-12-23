@@ -93,3 +93,4 @@ web/index.html                  halaman GitHub Pages (dibuat otomatis oleh prepa
 - Build otomatis setiap push ke main/master, termasuk `apps-script/**` (hanya `*.md` diabaikan).
 - Sheet Config lama: ganti `apk_nama` (jalankan `tambahKonfigurasi()`).
 - Nama repo GitHub tetap `LandApp-Permata`; data desa di sheet Config tidak diubah.
+- v1.13.0 (build 20261223.2): menu admin Teks berjalan (saveInfo, Config `info` dipisah •) dan ganti gambar banner (replaceBanner). Hapus hanya Superadmin.

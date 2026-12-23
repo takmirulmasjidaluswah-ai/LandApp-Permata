@@ -273,7 +273,7 @@ html:not(.mob):not(.apk) body{padding-bottom:28px}
   try{var ua=navigator.userAgent||'',ud=navigator.userAgentData;
     if(/Android|iPhone|iPad|iPod|Mobile|Windows Phone|IEMobile|webOS|BlackBerry/i.test(ua)||(ud&&ud.mobile===true)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))document.documentElement.className+=' mob'}catch(e){}
   window.appReady=function(){try{if(window.AndroidApp&&window.AndroidApp.ready)window.AndroidApp.ready()}catch(e){}var x=document.getElementById('spl');if(x&&!x.__h){x.__h=1;x.className+=' done';setTimeout(function(){x.className+=' out';setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},700)},380)}};
-  var B='1.12.0 · 20261223.1',errs=[];window.__errs=errs;
+  var B='1.12.0 · 20261223.2',errs=[];window.__errs=errs;
   window.addEventListener('error',function(e){errs.push((e.message||'error')+(e.lineno?' (baris '+e.lineno+':'+e.colno+')':''))});
   window.addEventListener('unhandledrejection',function(e){errs.push('Promise: '+((e.reason&&e.reason.message)||e.reason))});
   function box(title,body){
@@ -351,7 +351,15 @@ html:not(.mob):not(.apk) body{padding-bottom:28px}
     <button class="btn" onclick="saveN()">Simpan tombol</button>
     <button class="btn gh" style="margin-top:8px" onclick="resetN()">Batal / form baru</button>
 
+    <h3>Teks berjalan</h3>
+    <div id="il"></div>
+    <input type="hidden" id="iid">
+    <label id="it">Tambah teks baru</label><input id="iTx" placeholder="mis. Gotong royong hari Jumat pukul 07.00">
+    <button class="btn" onclick="saveI()">Simpan teks</button>
+    <button class="btn gh" style="margin-top:8px" onclick="resetI()">Batal / form baru</button>
+
     <h3>Banner geser (maks. 10)</h3>
+    <input type="file" id="bfr" accept="image/*" style="display:none" onchange="doRepB()">
     <div id="bl"></div>
     <label>Upload dari perangkat — boleh pilih banyak gambar — gambar otomatis pas di HP & desktop tanpa terpotong; ideal 3:1 (1500×500)</label>
     <input type="file" id="bf" accept="image/*" multiple>
@@ -376,7 +384,6 @@ html:not(.mob):not(.apk) body{padding-bottom:28px}
     <label>Nama aplikasi</label><input id="cN">
     <label>Subjudul (nama desa)</label><input id="cS">
     <label>URL logo</label><input id="cL" placeholder="https://...">
-    <label>Teks berjalan</label><input id="cI">
     <label>Tema bawaan</label><select id="cT"></select>
     <label>Efek transisi banner</label><select id="cE"><option value="elegan">Elegan — fade + zoom perlahan</option><option value="geser">Geser halus</option><option value="zoom">Zoom masuk</option><option value="tirai">Tirai (wipe)</option><option value="acak">Acak — semua efek bergantian</option></select>
     <label>Konfigurasi Peta Desa (JSON: type, markers, zoom)</label><textarea id="cM" rows="9" spellcheck="false" style="font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace"></textarea>
@@ -505,8 +512,8 @@ function ico(v){const k=String(v==null?'':v).replace(/\uFE0F/g,'').trim(),n=ICON
 function buildPick(){['pk1:mIk','pk2:nIk'].forEach(s=>{const[p,i]=s.split(':');$(p).innerHTML=Object.keys(ICONS).map(k=>`<button type="button" title="${k}" data-k="${k}" data-t="${i}">${ico(k)}</button>`).join('');
   $(p).onclick=e=>{const b=e.target.closest('button');if(b)$(b.dataset.t).value=b.dataset.k}})}
 window.__main=1;
-const APP_VERSION='1.12.0',APP_BUILD='20261223.1';
-const CHANGES=[['1.12.0','Halaman GitHub Pages tanpa spanduk: tautan /exec dibuka lewat pembungkus'],['1.11.0','Aplikasi Android (APK) via GitHub, notifikasi melayang, info update APK'],['1.10.2','Mode pratinjau: file bisa dibuka di luar Apps Script dengan data contoh'],['1.10.1','Pemantau kegagalan: pesan penyebab tampil di layar'],['1.10.0','Penanda versi, pesan diagnosa database, peta tahan format JSON'],['1.9.0','MOU admin pratinjau, Peta Desa'],['1.8.0','Peran Admin & Superadmin'],['1.7.0','Transisi banner + mode acak'],['1.6.0','MOU kerjasama'],['1.5.0','Banner dari Google Drive'],['1.4.0','Ikon garis SVG'],['1.3.0','Tampilan responsif'],['1.2.0','Tombol pintasan'],['1.1.0','Pilihan tema'],['1.0.0','Versi awal']];
+const APP_VERSION='1.13.0',APP_BUILD='20261223.2';
+const CHANGES=[['1.13.0','Pengaturan tambah/ubah/hapus teks berjalan; ganti gambar banner'],['1.12.0','Halaman GitHub Pages tanpa spanduk: tautan /exec dibuka lewat pembungkus'],['1.11.0','Aplikasi Android (APK) via GitHub, notifikasi melayang, info update APK'],['1.10.2','Mode pratinjau: file bisa dibuka di luar Apps Script dengan data contoh'],['1.10.1','Pemantau kegagalan: pesan penyebab tampil di layar'],['1.10.0','Penanda versi, pesan diagnosa database, peta tahan format JSON'],['1.9.0','MOU admin pratinjau, Peta Desa'],['1.8.0','Peran Admin & Superadmin'],['1.7.0','Transisi banner + mode acak'],['1.6.0','MOU kerjasama'],['1.5.0','Banner dari Google Drive'],['1.4.0','Ikon garis SVG'],['1.3.0','Tampilan responsif'],['1.2.0','Tombol pintasan'],['1.1.0','Pilihan tema'],['1.0.0','Versi awal']];
 
 /* ===== Mode pratinjau: dibuka di luar Apps Script (mis. pratinjau file) -> data contoh ===== */
 const PREVIEW=typeof google==='undefined'||!google.script;
@@ -634,7 +641,7 @@ function fillAdmin(){
   $('lg').style.display='none';$('ad').style.display='block';gate();
   $('ml').innerHTML=A.menu.map(m=>{const on=m.Aktif===true||String(m.Aktif).toUpperCase()==='TRUE';return `<div class="row"><span class="ri">${ico(m.Ikon)}</span><div class="n">${esc(m.Label)}<small>${esc(m.Link)||'(tanpa link)'}</small></div><button class="sg ${on?'on':''}" onclick="tg('${m.ID}',${!on})"></button><button onclick="ed('${m.ID}')">✏️</button>${can('menu_delete')?`<button onclick="del('${m.ID}')">🗑️</button>`:''}</div>`}).join('');
   $('nl').innerHTML=(A.nav||[]).map(m=>{const on=m.Aktif===true||String(m.Aktif).toUpperCase()==='TRUE';return `<div class="row"><span class="ri">${ico(m.Ikon)}</span><div class="n">${esc(m.Label)}<small>${esc(m.Link)}</small></div><button class="sg ${on?'on':''}" onclick="tgN('${m.ID}',${!on})"></button><button onclick="edN('${m.ID}')">✏️</button>${can('nav_delete')?`<button onclick="delN('${m.ID}')">🗑️</button>`:''}</div>`}).join('')||'<p style="font-size:13px;color:var(--mut)">Belum ada tombol. Tambahkan di bawah.</p>';
-  const c=A.config;$('cN').value=c.nama_app||'';$('cS').value=c.subtitle||'';$('cL').value=c.logo||'';$('cI').value=c.info||'';$('cT').value=c.tema||'hijau';$('cE').value=c.banner_efek||'elegan';$('cNa').value=flag(c.notif_aktif,true)?'true':'false';$('cNm').value=flag(c.notif_melayang,true)?'true':'false';$('cNp').checked=flag(c.notif_pengumuman,true);$('cNi').checked=flag(c.notif_info,true);$('cNv').checked=flag(c.notif_versi,true);$('cNb').checked=flag(c.notif_banner,false);$('cG').value=c.github_repo||'';$('cGa').value=c.apk_nama||'';$('cW').value=c.web_url||'';{const r=String(c.github_repo||'');$('cWh').textContent=/^[\w.-]+\/[\w.-]+$/.test(r)?'Saran alamat: https://'+r.split('/')[0].toLowerCase()+'.github.io/'+r.split('/')[1]+'/  (aktifkan dulu di GitHub: Settings > Pages > Source: GitHub Actions)':'Isi repo GitHub di atas untuk melihat saran alamat.'}$('cM').value=(()=>{const p=parsePeta(c.peta);return p?JSON.stringify(p,null,2):(c.peta?String(c.peta):JSON.stringify(PETA_DEF,null,2))})();$('bl').innerHTML=(A.banner||[]).map((u,i)=>`<div class="row"><img class="bt" src="${esc(u)}" referrerpolicy="no-referrer" alt=""><div class="n">Banner ${i+1}</div><button ${i?'':'disabled'} onclick="mvB(${i},-1)" aria-label="Naik">▲</button><button ${i<A.banner.length-1?'':'disabled'} onclick="mvB(${i},1)" aria-label="Turun">▼</button>${can('banner_delete')?`<button onclick="delB(${i})" aria-label="Hapus">🗑️</button>`:''}</div>`).join('')||'<p style="font-size:13px;color:var(--mut)">Belum ada banner.</p>';
+  const c=A.config;$('cN').value=c.nama_app||'';$('cS').value=c.subtitle||'';$('cL').value=c.logo||'';$('cT').value=c.tema||'hijau';$('cE').value=c.banner_efek||'elegan';$('cNa').value=flag(c.notif_aktif,true)?'true':'false';$('cNm').value=flag(c.notif_melayang,true)?'true':'false';$('cNp').checked=flag(c.notif_pengumuman,true);$('cNi').checked=flag(c.notif_info,true);$('cNv').checked=flag(c.notif_versi,true);$('cNb').checked=flag(c.notif_banner,false);$('cG').value=c.github_repo||'';$('cGa').value=c.apk_nama||'';$('cW').value=c.web_url||'';{const r=String(c.github_repo||'');$('cWh').textContent=/^[\w.-]+\/[\w.-]+$/.test(r)?'Saran alamat: https://'+r.split('/')[0].toLowerCase()+'.github.io/'+r.split('/')[1]+'/  (aktifkan dulu di GitHub: Settings > Pages > Source: GitHub Actions)':'Isi repo GitHub di atas untuk melihat saran alamat.'}$('cM').value=(()=>{const p=parsePeta(c.peta);return p?JSON.stringify(p,null,2):(c.peta?String(c.peta):JSON.stringify(PETA_DEF,null,2))})();fillI();$('bl').innerHTML=(A.banner||[]).map((u,i)=>`<div class="row"><img class="bt" src="${esc(u)}" referrerpolicy="no-referrer" alt=""><div class="n">Banner ${i+1}</div><button ${i?'':'disabled'} onclick="mvB(${i},-1)" aria-label="Naik">▲</button><button ${i<A.banner.length-1?'':'disabled'} onclick="mvB(${i},1)" aria-label="Turun">▼</button><button onclick="repB(${i})" aria-label="Ganti gambar">✏️</button>${can('banner_delete')?`<button onclick="delB(${i})" aria-label="Hapus">🗑️</button>`:''}</div>`).join('')||'<p style="font-size:13px;color:var(--mut)">Belum ada banner.</p>';
 }
 function sync(r,msg){A=r;fillAdmin();load();if(msg)toast(msg)}
 function find(id){return A.menu.find(m=>m.ID===id)}
@@ -662,6 +669,17 @@ async function upB(){
     $('bf').value='';load();toast('Banner terunggah ke Google Drive')}catch(e){err(e)}
   bt.disabled=false;bt.textContent='Upload ke Google Drive';
 }
+let ri=-1;function repB(i){ri=i;$('bfr').value='';$('bfr').click()}
+async function doRepB(){const f=$('bfr').files[0],i=ri;if(!f||i<0)return;toast('Mengganti gambar…');
+  try{const b64=await bimg(f);google.script.run.withSuccessHandler(r=>sync(r,'Gambar banner diganti')).withFailureHandler(err).replaceBanner(PW,i,A.banner[i],f.name.replace(/\.\w+$/,'')+'.jpg','image/jpeg',b64)}catch(e){err(e)}}
+/* Teks berjalan */
+const infoList=()=>String((A&&A.config&&A.config.info)||'').split('•').map(x=>x.trim()).filter(Boolean);
+function fillI(){resetI();$('il').innerHTML=infoList().map((t,i)=>`<div class="row"><div class="n">${esc(t)}</div><button onclick="edI(${i})" aria-label="Ubah">✏️</button>${can('info_delete')?`<button onclick="delI(${i})" aria-label="Hapus">🗑️</button>`:''}</div>`).join('')||'<p class="hint">Belum ada teks.</p>'}
+function edI(i){$('iid').value=i;$('iTx').value=infoList()[i];$('it').textContent='Ubah teks';$('iTx').focus()}
+function resetI(){$('iid').value='';$('iTx').value='';$('it').textContent='Tambah teks baru'}
+function si(l,msg){google.script.run.withSuccessHandler(r=>sync(r,msg)).withFailureHandler(err).saveInfo(PW,l)}
+function saveI(){const t=$('iTx').value.trim();if(!t)return toast('Teks wajib diisi');const l=infoList(),i=$('iid').value;if(i==='')l.push(t);else l[+i]=t;si(l,'Teks tersimpan')}
+function delI(i){ask('i'+i,()=>{const l=infoList();l.splice(i,1);si(l,'Teks dihapus')})}
 function addB(){const u=$('bUrl').value.trim();if(!u)return toast('Tempel link dulu');google.script.run.withSuccessHandler(r=>{$('bUrl').value='';A=r;fillAdmin();load();toast('Banner ditambahkan')}).withFailureHandler(err).addBannerUrl(PW,u)}
 function sb(l){google.script.run.withSuccessHandler(r=>{A=r;fillAdmin();load()}).withFailureHandler(err).saveBanners(PW,l)}
 function mvB(i,d){const l=A.banner.slice(),j=i+d;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];sb(l)}
@@ -675,7 +693,7 @@ function saveM(){
 let dq=null;function ask(k,fn){if(dq===k){dq=null;fn()}else{dq=k;toast('Ketuk 🗑️ sekali lagi untuk menghapus');setTimeout(()=>{if(dq===k)dq=null},3000)}}
 function del(id){ask('m'+id,()=>google.script.run.withSuccessHandler(r=>sync(r,'Menu dihapus')).withFailureHandler(err).deleteMenu(PW,id))}
 function saveC(){
-  const o={nama_app:$('cN').value,subtitle:$('cS').value,logo:$('cL').value,info:$('cI').value,tema:$('cT').value,banner_efek:$('cE').value,notif_aktif:$('cNa').value,notif_melayang:$('cNm').value,notif_pengumuman:String($('cNp').checked),notif_info:String($('cNi').checked),notif_versi:String($('cNv').checked),notif_banner:String($('cNb').checked),github_repo:repoNorm($('cG').value),apk_nama:$('cGa').value.trim(),web_url:$('cW').value.trim()};
+  const o={nama_app:$('cN').value,subtitle:$('cS').value,logo:$('cL').value,tema:$('cT').value,banner_efek:$('cE').value,notif_aktif:$('cNa').value,notif_melayang:$('cNm').value,notif_pengumuman:String($('cNp').checked),notif_info:String($('cNi').checked),notif_versi:String($('cNv').checked),notif_banner:String($('cNb').checked),github_repo:repoNorm($('cG').value),apk_nama:$('cGa').value.trim(),web_url:$('cW').value.trim()};
   const pj=parsePeta($('cM').value);if(!pj)return toast('JSON peta tidak valid: perlu type "map" dan markers berisi lat & lng');
   o.peta=JSON.stringify(pj);
   google.script.run.withSuccessHandler(r=>sync(r,'Pengaturan tersimpan')).withFailureHandler(err).saveConfig(PW,o);

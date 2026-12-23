@@ -3,8 +3,8 @@
  * Langkah: tempel file ini sebagai Code.gs, jalankan setup() sekali, lalu Deploy > Web app.
  */
 // ===== VERSI (harus sama dengan di Index.html; naik setiap build) =====
-const APP_VERSION = '1.12.0';
-const APP_BUILD = '20261223.1';
+const APP_VERSION = '1.13.0';
+const APP_BUILD = '20261223.2';
 const SS = () => SpreadsheetApp.getActiveSpreadsheet();
 // Link khusus: #beranda, #tema, #admin. Selain itu = URL biasa.
 const NAV_DEF = [['Beranda', 'home', '#beranda'], ['Tema', 'palette', '#tema'], ['Admin', 'settings', '#admin']];
@@ -220,6 +220,28 @@ function addBannerUrl(pw, url) {
   addBanner_(url);
   return adminLogin(pw);
 }
+/** Ganti gambar pada satu banner (urutan tetap) */
+function replaceBanner(pw, i, old, name, mime, b64) {
+  auth_(pw, 'banner_edit');
+  const list = rows_('Banner').map(b => b.Gambar);
+  if (!list[i] || norm_(list[i]) !== old) throw new Error('Daftar banner sudah berubah, buka ulang Pengaturan');
+  const f = bannerFolder_().createFile(Utilities.newBlob(Utilities.base64Decode(b64), mime || 'image/jpeg', name || 'banner.jpg'));
+  f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  list[i] = thumb_(f.getId());
+  writeBanners_(list);
+  return adminLogin(pw);
+}
+/** Teks berjalan: daftar kalimat, disimpan di Config 'info' dipisah " • " */
+function saveInfo(pw, list) {
+  list = (list || []).map(x => String(x).replace(/•/g, '-').trim()).filter(String);
+  const sh = SS().getSheetByName('Config');
+  const v = sh.getDataRange().getValues();
+  const i = v.findIndex(r => r[0] === 'info');
+  const n = i > 0 ? String(v[i][1]).split('•').filter(x => x.trim()).length : 0;
+  auth_(pw, list.length > n ? 'info_add' : list.length < n ? 'info_delete' : 'info_edit');
+  if (i > 0) sh.getRange(i + 1, 2).setValue(list.join(' • ')); else sh.appendRow(['info', list.join(' • ')]);
+  return adminLogin(pw);
+}
 /** Simpan urutan / hapus banner */
 function saveBanners(pw, list) {
   list = (list || []).slice(0, MAX_BANNER);
@@ -359,6 +381,7 @@ const PERM = {
   menu_add: ['admin', 'superadmin'], menu_edit: ['admin', 'superadmin'], menu_delete: ['superadmin'],
   nav_add: ['admin', 'superadmin'], nav_edit: ['admin', 'superadmin'], nav_delete: ['superadmin'],
   banner_add: ['admin', 'superadmin'], banner_edit: ['admin', 'superadmin'], banner_delete: ['superadmin'],
+  info_add: ['admin', 'superadmin'], info_edit: ['admin', 'superadmin'], info_delete: ['superadmin'],
   mou_view: ['admin', 'superadmin'], mou_edit: ['superadmin'],
   notif_add: ['admin', 'superadmin'], notif_edit: ['admin', 'superadmin'], notif_delete: ['superadmin'],
   config: ['superadmin'], users: ['superadmin']
